@@ -1,6 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { AddToCartButton } from '@/components/store/AddToCartButton'
+import { content } from '@/lib/i18n'
+
+const t = content.store.home
 
 export const dynamic = 'force-dynamic'
 
@@ -19,12 +22,12 @@ export default async function HomePage() {
       <div className="hero bg-base-200 rounded-box mb-12">
         <div className="hero-content text-center py-16">
           <div className="max-w-2xl">
-            <h1 className="text-5xl font-bold">Welcome to Our Store</h1>
+            <h1 className="text-5xl font-bold">{t.hero.title}</h1>
             <p className="py-6 text-lg">
-              Discover amazing products at great prices. Shop with confidence and enjoy our seamless shopping experience.
+              {t.hero.subtitle}
             </p>
             <Link href="/products" className="btn btn-primary btn-lg">
-              Browse Products
+              {t.hero.cta}
             </Link>
           </div>
         </div>
@@ -33,16 +36,16 @@ export default async function HomePage() {
       {/* Featured Products */}
       <section>
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-bold">Featured Products</h2>
+          <h2 className="text-3xl font-bold">{t.featured.title}</h2>
           <Link href="/products" className="btn btn-outline">
-            View All
+            {t.featured.viewAll}
           </Link>
         </div>
 
         {!products || products.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-lg text-base-content/60">No products available yet.</p>
-            <p className="text-sm text-base-content/40 mt-2">Check back soon!</p>
+            <p className="text-lg text-base-content/60">{t.featured.empty.title}</p>
+            <p className="text-sm text-base-content/40 mt-2">{t.featured.empty.subtitle}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -57,7 +60,7 @@ export default async function HomePage() {
                     />
                   ) : (
                     <div className="bg-base-200 rounded-xl h-48 w-full flex items-center justify-center">
-                      <span className="text-base-content/40">No image</span>
+                      <span className="text-base-content/40">{content.store.products.card.noImage}</span>
                     </div>
                   )}
                 </figure>
@@ -65,23 +68,23 @@ export default async function HomePage() {
                   <h3 className="card-title text-lg">
                     {product.title}
                     {product.stock === 0 && (
-                      <div className="badge badge-error">Out of stock</div>
+                      <div className="badge badge-error">{content.store.products.card.outOfStock}</div>
                     )}
                   </h3>
                   <p className="text-base-content/60 line-clamp-2">
-                    {product.description || 'No description available'}
+                    {product.description || content.store.products.card.noDescription}
                   </p>
                   <div className="flex justify-between items-center mt-2">
                     <span className="text-2xl font-bold text-primary">
-                      ${(product.price / 100).toFixed(2)}
+                      {content.common.currency}{(product.price / 100).toFixed(2)}
                     </span>
                     <span className="text-sm text-base-content/60">
-                      {product.stock} in stock
+                      {content.store.products.card.inStock.replace('{count}', String(product.stock))}
                     </span>
                   </div>
                   <div className="card-actions justify-end mt-4">
                     <Link href={`/products/${product.id}`} className="btn btn-sm btn-outline">
-                      View Details
+                      {content.store.products.card.viewDetails}
                     </Link>
                     <AddToCartButton product={product} size="sm" />
                   </div>

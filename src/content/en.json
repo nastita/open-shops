@@ -1,0 +1,148 @@
+{
+  "admin": {
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome to your store admin",
+      "stats": {
+        "totalProducts": {
+          "title": "Total Products",
+          "desc": "In your catalog"
+        },
+        "totalOrders": {
+          "title": "Total Orders",
+          "desc": "All time"
+        },
+        "pendingOrders": {
+          "title": "Pending Orders",
+          "desc": "Needs attention"
+        },
+        "recentRevenue": {
+          "title": "Recent Revenue",
+          "desc": "From recent orders"
+        }
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "addProduct": "Add Product",
+        "viewOrders": "View Orders",
+        "settings": "Store Settings"
+      },
+      "recentOrders": {
+        "title": "Recent Orders",
+        "noOrders": "No orders yet",
+        "table": {
+          "id": "Order ID",
+          "status": "Status",
+          "total": "Total"
+        }
+      }
+    }
+  },
+  "store": {
+    "home": {
+      "hero": {
+        "title": "Welcome to Our Store",
+        "subtitle": "Discover amazing products at great prices. Shop with confidence and enjoy our seamless shopping experience.",
+        "cta": "Browse Products"
+      },
+      "featured": {
+        "title": "Featured Products",
+        "viewAll": "View All",
+        "empty": {
+          "title": "No products available yet.",
+          "subtitle": "Check back soon!"
+        }
+      }
+    },
+    "products": {
+      "title": "All Products",
+      "subtitle": "Browse our complete collection of products",
+      "showingCount": "Showing {count} products",
+      "empty": {
+        "title": "No products available yet.",
+        "subtitle": "Check back soon!"
+      },
+      "card": {
+        "noImage": "No image",
+        "outOfStock": "Out of stock",
+        "lowStock": "Low stock",
+        "noDescription": "No description available",
+        "inStock": "{count} in stock",
+        "details": "Details",
+        "viewDetails": "View Details"
+      }
+    },
+    "cart": {
+      "title": "Your Cart",
+      "clear": "Clear Cart",
+      "empty": "Your cart is empty",
+      "item": {
+        "remove": "Remove",
+        "noImage": "No img",
+        "priceEach": "${price} each",
+        "subtotal": "Subtotal: ${price}"
+      },
+      "summary": {
+        "title": "Order Summary",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "total": "Total",
+        "checkout": "Proceed to Checkout",
+        "continue": "Continue Shopping"
+      }
+    },
+    "checkout": {
+      "title": "Checkout",
+      "backToCart": "Back to Cart",
+      "shippingInfo": {
+        "title": "Shipping Information",
+        "fullName": "Full Name *",
+        "fullNamePlaceholder": "John Doe",
+        "email": "Email *",
+        "emailPlaceholder": "john@example.com",
+        "address": "Shipping Address *",
+        "addressPlaceholder": "123 Main St, City, State, ZIP"
+      },
+      "payment": {
+        "title": "Payment Method",
+        "cod": "Cash on Delivery",
+        "codDesc": "Pay when you receive your order. More payment options coming soon!"
+      },
+      "actions": {
+        "placeOrder": "Place Order - ${total}",
+        "processing": "Processing..."
+      },
+      "summary": {
+        "title": "Order Summary",
+        "qty": "Qty: {count}",
+        "noImage": "No img"
+      }
+    },
+    "order": {
+      "confirmation": {
+        "title": "Order Confirmed!",
+        "subtitle": "Thank you for your purchase. Your order has been received.",
+        "emailInfo": "A confirmation email will be sent to {email}",
+        "continue": "Continue Shopping",
+        "goHome": "Go Home"
+      },
+      "details": {
+        "title": "Order Details",
+        "orderNumber": "Order #{id}",
+        "customerInfo": "Customer Information",
+        "name": "Name:",
+        "email": "Email:",
+        "shippingAddress": "Shipping Address",
+        "itemsOrdered": "Items Ordered",
+        "product": "Product",
+        "total": "Total: ${total}",
+        "noImage": "No img"
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error: {message}",
+    "currency": "$"
+  }
+}

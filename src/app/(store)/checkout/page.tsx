@@ -5,6 +5,9 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { content, t as translate } from '@/lib/i18n'
+
+const t = content.store.checkout
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -32,10 +35,10 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="text-center py-12">
-        <h1 className="text-4xl font-bold mb-4">Checkout</h1>
-        <p className="text-lg text-base-content/60 mb-6">Your cart is empty</p>
+        <h1 className="text-4xl font-bold mb-4">{t.title}</h1>
+        <p className="text-lg text-base-content/60 mb-6">{content.store.cart.empty}</p>
         <Link href="/products" className="btn btn-primary">
-          Continue Shopping
+          {content.store.cart.summary.continue}
         </Link>
       </div>
     )
@@ -64,7 +67,7 @@ export default function CheckoutPage() {
       .single()
 
     if (orderError || !order) {
-      alert('Error creating order: ' + (orderError?.message || 'Unknown error'))
+      alert(translate('common.error', { message: orderError?.message || 'Unknown error' }))
       setLoading(false)
       return
     }
@@ -82,7 +85,7 @@ export default function CheckoutPage() {
       .insert(orderItems)
 
     if (itemsError) {
-      alert('Error creating order items: ' + itemsError.message)
+      alert(translate('common.error', { message: itemsError.message }))
       setLoading(false)
       return
     }
@@ -104,23 +107,23 @@ export default function CheckoutPage() {
     <div>
       <div className="mb-8">
         <Link href="/cart" className="btn btn-ghost btn-sm">
-          &larr; Back to Cart
+          &larr; {t.backToCart}
         </Link>
       </div>
 
-      <h1 className="text-4xl font-bold mb-8">Checkout</h1>
+      <h1 className="text-4xl font-bold mb-8">{t.title}</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Checkout Form */}
         <div>
           <div className="card bg-base-100 shadow-xl">
             <div className="card-body">
-              <h2 className="card-title mb-4">Shipping Information</h2>
+              <h2 className="card-title mb-4">{t.shippingInfo.title}</h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text">Full Name *</span>
+                    <span className="label-text">{t.shippingInfo.fullName}</span>
                   </label>
                   <input
                     type="text"
@@ -130,13 +133,13 @@ export default function CheckoutPage() {
                     }
                     className="input input-bordered"
                     required
-                    placeholder="John Doe"
+                    placeholder={t.shippingInfo.fullNamePlaceholder}
                   />
                 </div>
 
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text">Email *</span>
+                    <span className="label-text">{t.shippingInfo.email}</span>
                   </label>
                   <input
                     type="email"
@@ -146,13 +149,13 @@ export default function CheckoutPage() {
                     }
                     className="input input-bordered"
                     required
-                    placeholder="john@example.com"
+                    placeholder={t.shippingInfo.emailPlaceholder}
                   />
                 </div>
 
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text">Shipping Address *</span>
+                    <span className="label-text">{t.shippingInfo.address}</span>
                   </label>
                   <textarea
                     value={formData.shipping_address}
@@ -161,7 +164,7 @@ export default function CheckoutPage() {
                     }
                     className="textarea textarea-bordered h-24"
                     required
-                    placeholder="123 Main St, City, State, ZIP"
+                    placeholder={t.shippingInfo.addressPlaceholder}
                   />
                 </div>
 
@@ -169,7 +172,7 @@ export default function CheckoutPage() {
 
                 <div className="form-control">
                   <label className="label">
-                    <span className="label-text">Payment Method</span>
+                    <span className="label-text">{t.payment.title}</span>
                   </label>
                   <div className="bg-base-200 p-4 rounded-lg">
                     <div className="form-control">
@@ -180,11 +183,11 @@ export default function CheckoutPage() {
                           className="radio radio-primary"
                           defaultChecked
                         />
-                        <span className="label-text">Cash on Delivery</span>
+                        <span className="label-text">{t.payment.cod}</span>
                       </label>
                     </div>
                     <p className="text-sm text-base-content/60 mt-2">
-                      Pay when you receive your order. More payment options coming soon!
+                      {t.payment.codDesc}
                     </p>
                   </div>
                 </div>
@@ -197,10 +200,10 @@ export default function CheckoutPage() {
                   {loading ? (
                     <>
                       <span className="loading loading-spinner"></span>
-                      Processing...
+                      {t.actions.processing}
                     </>
                   ) : (
-                    `Place Order - $${((totalPrice + shippingCost) / 100).toFixed(2)}`
+                    translate('store.checkout.actions.placeOrder', { total: ((totalPrice + shippingCost) / 100).toFixed(2) })
                   )}
                 </button>
               </form>
@@ -212,7 +215,7 @@ export default function CheckoutPage() {
         <div>
           <div className="card bg-base-100 shadow-xl sticky top-24">
             <div className="card-body">
-              <h2 className="card-title mb-4">Order Summary</h2>
+              <h2 className="card-title mb-4">{t.summary.title}</h2>
 
               <div className="space-y-4 max-h-[400px] overflow-y-auto">
                 {items.map((item) => (
@@ -226,19 +229,19 @@ export default function CheckoutPage() {
                         />
                       ) : (
                         <div className="bg-base-200 w-full h-full rounded flex items-center justify-center">
-                          <span className="text-xs text-base-content/40">No img</span>
+                          <span className="text-xs text-base-content/40">{t.summary.noImage}</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
                       <p className="font-medium">{item.product.title}</p>
                       <p className="text-sm text-base-content/60">
-                        Qty: {item.quantity}
+                        {translate('store.checkout.summary.qty', { count: item.quantity })}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-medium">
-                        ${((item.product.price * item.quantity) / 100).toFixed(2)}
+                        {content.common.currency}{((item.product.price * item.quantity) / 100).toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -249,17 +252,17 @@ export default function CheckoutPage() {
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span>Subtotal</span>
-                  <span>${(totalPrice / 100).toFixed(2)}</span>
+                  <span>{content.store.cart.summary.subtotal}</span>
+                  <span>{content.common.currency}{(totalPrice / 100).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Shipping</span>
-                  <span>${(shippingCost / 100).toFixed(2)}</span>
+                  <span>{content.store.cart.summary.shipping}</span>
+                  <span>{content.common.currency}{(shippingCost / 100).toFixed(2)}</span>
                 </div>
                 <div className="divider my-2"></div>
                 <div className="flex justify-between text-xl font-bold">
-                  <span>Total</span>
-                  <span>${((totalPrice + shippingCost) / 100).toFixed(2)}</span>
+                  <span>{content.store.cart.summary.total}</span>
+                  <span>{content.common.currency}{((totalPrice + shippingCost) / 100).toFixed(2)}</span>
                 </div>
               </div>
             </div>

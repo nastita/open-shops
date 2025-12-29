@@ -1,12 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { content, t as translate } from '@/lib/i18n'
 
-export const dynamic = 'force-dynamic'
+const t = content.store.order
 
 interface OrderConfirmationPageProps {
   params: Promise<{ id: string }>
 }
+
+export const dynamic = 'force-dynamic'
 
 export default async function OrderConfirmationPage({ params }: OrderConfirmationPageProps) {
   const { id } = await params
@@ -42,9 +45,9 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-4xl font-bold mb-2">Order Confirmed!</h1>
+        <h1 className="text-4xl font-bold mb-2">{t.confirmation.title}</h1>
         <p className="text-base-content/60">
-          Thank you for your purchase. Your order has been received.
+          {t.confirmation.subtitle}
         </p>
       </div>
 
@@ -52,9 +55,9 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
         <div className="card-body">
           <div className="flex justify-between items-start">
             <div>
-              <h2 className="card-title">Order Details</h2>
+              <h2 className="card-title">{t.details.title}</h2>
               <p className="text-sm text-base-content/60">
-                Order #{order.id.slice(0, 8).toUpperCase()}
+                {translate('store.order.details.orderNumber', { id: order.id.slice(0, 8).toUpperCase() })}
               </p>
             </div>
             <span className={`badge badge-lg ${
@@ -70,12 +73,12 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="font-semibold mb-2">Customer Information</h3>
-              <p><span className="font-medium">Name:</span> {order.customer_name}</p>
-              <p><span className="font-medium">Email:</span> {order.email}</p>
+              <h3 className="font-semibold mb-2">{t.details.customerInfo}</h3>
+              <p><span className="font-medium">{t.details.name}</span> {order.customer_name}</p>
+              <p><span className="font-medium">{t.details.email}</span> {order.email}</p>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Shipping Address</h3>
+              <h3 className="font-semibold mb-2">{t.details.shippingAddress}</h3>
               <p className="whitespace-pre-line">{order.shipping_address}</p>
             </div>
           </div>
@@ -83,7 +86,7 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
           <div className="divider"></div>
 
           <div>
-            <h3 className="font-semibold mb-4">Items Ordered</h3>
+            <h3 className="font-semibold mb-4">{t.details.itemsOrdered}</h3>
             <div className="space-y-4">
               {order.order_items?.map((item: {
                 id: string
@@ -102,18 +105,18 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
                       />
                     ) : (
                       <div className="bg-base-200 w-full h-full rounded flex items-center justify-center">
-                        <span className="text-xs text-base-content/40">No img</span>
+                        <span className="text-xs text-base-content/40">{t.details.noImage}</span>
                       </div>
                     )}
                   </div>
                   <div className="flex-1">
-                    <p className="font-medium">{item.products?.title || 'Product'}</p>
+                    <p className="font-medium">{item.products?.title || t.details.product}</p>
                     <p className="text-sm text-base-content/60">
-                      Qty: {item.quantity} x ${(item.price / 100).toFixed(2)}
+                      {translate('store.checkout.summary.qty', { count: item.quantity })} x {content.common.currency}{(item.price / 100).toFixed(2)}
                     </p>
                   </div>
                   <div className="text-right font-medium">
-                    ${((item.price * item.quantity) / 100).toFixed(2)}
+                    {content.common.currency}{((item.price * item.quantity) / 100).toFixed(2)}
                   </div>
                 </div>
               ))}
@@ -124,7 +127,7 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
 
           <div className="text-right">
             <p className="text-2xl font-bold text-primary">
-              Total: ${((order.total || 0) / 100).toFixed(2)}
+              {translate('store.order.details.total', { total: ((order.total || 0) / 100).toFixed(2) })}
             </p>
           </div>
         </div>
@@ -132,14 +135,14 @@ export default async function OrderConfirmationPage({ params }: OrderConfirmatio
 
       <div className="text-center space-y-4">
         <p className="text-base-content/60">
-          A confirmation email will be sent to {order.email}
+          {translate('store.order.confirmation.emailInfo', { email: order.email })}
         </p>
         <div className="flex justify-center gap-4">
           <Link href="/products" className="btn btn-primary">
-            Continue Shopping
+            {t.confirmation.continue}
           </Link>
           <Link href="/" className="btn btn-ghost">
-            Go Home
+            {t.confirmation.goHome}
           </Link>
         </div>
       </div>
