@@ -7,7 +7,7 @@ An open-source e-commerce platform built with Next.js, Tailwind CSS, DaisyUI, an
 - **Complete Storefront** - Beautiful, responsive product catalog with cart and checkout
 - **Admin Dashboard** - Manage products, orders, and store settings
 - **Real-time Stock Management** - Automatic inventory tracking
-- **Dynamic Theming** - 29+ DaisyUI themes to choose from
+- **Dynamic Theming** - 32+ DaisyUI themes with instant switching
 - **Self-hosted** - Each merchant owns their data
 - **No Multi-tenancy Complexity** - Simple single-tenant architecture
 - **Image Upload** - Supabase Storage integration for product images

@@ -122,7 +122,6 @@ export interface Database {
           store_description: string | null
           logo_url: string | null
           theme: string
-          primary_color: string
           contact_email: string | null
           contact_phone: string | null
           address: string | null
@@ -137,7 +136,6 @@ export interface Database {
           store_description?: string | null
           logo_url?: string | null
           theme?: string
-          primary_color?: string
           contact_email?: string | null
           contact_phone?: string | null
           address?: string | null
@@ -152,7 +150,6 @@ export interface Database {
           store_description?: string | null
           logo_url?: string | null
           theme?: string
-          primary_color?: string
           contact_email?: string | null
           contact_phone?: string | null
           address?: string | null

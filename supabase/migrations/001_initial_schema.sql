@@ -38,8 +38,7 @@ create table if not exists store_settings (
   store_name text not null default 'My Store',
   store_description text,
   logo_url text,
-  theme text default 'default',
-  primary_color text default '#570df8',
+  theme text default 'light',
   contact_email text,
   contact_phone text,
   address text,
@@ -107,5 +106,5 @@ create policy "Store settings are updatable by everyone" on store_settings
 
 -- Insert default store settings
 insert into store_settings (store_name, store_description, theme, currency)
-values ('My Store', 'Welcome to my store!', 'default', 'USD')
+values ('My Store', 'Welcome to my store!', 'light', 'USD')
 on conflict do nothing;

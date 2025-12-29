@@ -10,7 +10,6 @@ interface SettingsFormProps {
 }
 
 const themeOptions = [
-  { value: 'default', label: 'Default' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
   { value: 'cupcake', label: 'Cupcake' },
@@ -21,6 +20,7 @@ const themeOptions = [
   { value: 'retro', label: 'Retro' },
   { value: 'cyberpunk', label: 'Cyberpunk' },
   { value: 'valentine', label: 'Valentine' },
+  { value: 'halloween', label: 'Halloween' },
   { value: 'garden', label: 'Garden' },
   { value: 'forest', label: 'Forest' },
   { value: 'aqua', label: 'Aqua' },
@@ -38,7 +38,10 @@ const themeOptions = [
   { value: 'lemonade', label: 'Lemonade' },
   { value: 'night', label: 'Night' },
   { value: 'coffee', label: 'Coffee' },
-  { value: 'winter', label: 'Winter' }
+  { value: 'winter', label: 'Winter' },
+  { value: 'dim', label: 'Dim' },
+  { value: 'nord', label: 'Nord' },
+  { value: 'sunset', label: 'Sunset' }
 ]
 
 export function SettingsForm({ settings }: SettingsFormProps) {
@@ -49,8 +52,7 @@ export function SettingsForm({ settings }: SettingsFormProps) {
     store_name: settings?.store_name || 'My Store',
     store_description: settings?.store_description || '',
     logo_url: settings?.logo_url || '',
-    theme: settings?.theme || 'default',
-    primary_color: settings?.primary_color || '#570df8',
+    theme: settings?.theme || 'light',
     contact_email: settings?.contact_email || '',
     contact_phone: settings?.contact_phone || '',
     address: settings?.address || '',
@@ -71,7 +73,6 @@ export function SettingsForm({ settings }: SettingsFormProps) {
       store_description: formData.store_description || null,
       logo_url: formData.logo_url || null,
       theme: formData.theme,
-      primary_color: formData.primary_color,
       contact_email: formData.contact_email || null,
       contact_phone: formData.contact_phone || null,
       address: formData.address || null,
@@ -90,6 +91,18 @@ export function SettingsForm({ settings }: SettingsFormProps) {
       if (error) {
         alert('Error updating settings: ' + error.message)
       } else {
+        // Notify theme change
+        if (formData.theme !== settings.theme) {
+          // Dispatch custom event for same-tab updates
+          window.dispatchEvent(new CustomEvent('theme-updated', {
+            detail: { theme: formData.theme }
+          }))
+          // Store in localStorage for cross-tab updates
+          localStorage.setItem('theme-update', formData.theme)
+          // Clear it immediately to allow future updates with the same theme
+          setTimeout(() => localStorage.removeItem('theme-update'), 100)
+        }
+
         setSaved(true)
         setTimeout(() => setSaved(false), 3000)
         router.refresh()
@@ -103,6 +116,13 @@ export function SettingsForm({ settings }: SettingsFormProps) {
       if (error) {
         alert('Error creating settings: ' + error.message)
       } else {
+        // Notify theme change for new settings
+        window.dispatchEvent(new CustomEvent('theme-updated', {
+          detail: { theme: formData.theme }
+        }))
+        localStorage.setItem('theme-update', formData.theme)
+        setTimeout(() => localStorage.removeItem('theme-update'), 100)
+
         setSaved(true)
         setTimeout(() => setSaved(false), 3000)
         router.refresh()
@@ -235,20 +255,9 @@ export function SettingsForm({ settings }: SettingsFormProps) {
                 </option>
               ))}
             </select>
-          </div>
-
-          <div className="form-control">
             <label className="label">
-              <span className="label-text">Primary Color</span>
+              <span className="label-text-alt">Choose from 32+ DaisyUI themes with built-in color schemes</span>
             </label>
-            <input
-              type="color"
-              value={formData.primary_color}
-              onChange={(e) =>
-                setFormData({ ...formData, primary_color: e.target.value })
-              }
-              className="input input-bordered h-12"
-            />
           </div>
         </div>
 
